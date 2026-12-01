@@ -6,8 +6,8 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=00:10:00
-#SBATCH --output=/home/amrithap/eecs542/logs/%x-%j.out
+#SBATCH --output=/home/jjaemin/tree-core-analysis/logs/%x-%j.out
 
-export HF_HUB_OFFLINE=1          # use cached weights, no internet needed on the node
+export HF_HOME=/scratch/eecs542f26s001_class_root/eecs542f26s001_class/jjaemin/hf_home HF_HUB_OFFLINE=1          # use cached weights, no internet needed on the node
 nvidia-smi
-~/miniforge3/envs/tcseg/bin/python ~/eecs542/tcseg/scripts/check_gpu.py
+~/venvs/tcseg/bin/python ~/tree-core-analysis/tcseg/scripts/check_gpu.py

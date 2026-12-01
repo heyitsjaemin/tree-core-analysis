@@ -1,9 +1,9 @@
 # Shared settings. Run configs name this file as `base:` and override only what differs.
 name: base
-out_root: /scratch/eecs542f26s001_class_root/eecs542f26s001_class/amrithap/data/runs
+out_root: /scratch/eecs542f26s001_class_root/eecs542f26s001_class/jjaemin/data/runs
 
 data:
-  processed: /scratch/eecs542f26s001_class_root/eecs542f26s001_class/amrithap/data/processed
+  processed: /tmp/jjaemin/tcseg/processed       # node-local; unpacked from $DATA/processed.tar by slurm/_node_local.sh
   split: splits/split_v1.json          # relative paths resolve against the tcseg/ folder
   crop: 512
   workers: 8

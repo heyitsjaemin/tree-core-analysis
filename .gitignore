@@ -5,3 +5,4 @@ __pycache__/
 ring_tracer/out_*/
 *.pth
 .pytest_cache/
+/logs/
