@@ -1,0 +1,17 @@
+random_unet_s1 (best epoch 3) on val: 9 cores, 9 full cores stitched from 1070 tiles (tile 512, stride 384, Hann blending), prob > 0.5, min 10 px, device cuda
+  group                       gt  pred | any-overlap  P     R     F1 | one-to-one@0.5  P     R     F1 | F1@0.1 F1@0.3 F1@0.5 F1@0.7 | area  pairA  pairD  pxIoU
+  all                        586   602 |            0.806 0.846 0.826 |                0.669 0.688 0.678 | 0.811 0.781 0.678 0.493 | 0.970 1.000 1.000 0.558
+  roi-annotated cores        342   321 |            0.922 0.898 0.910 |                0.682 0.640 0.661 | 0.884 0.839 0.661 0.341 | 0.933 1.068 1.033 0.551
+  species PILA               373   381 |            0.793 0.828 0.810 |                0.682 0.697 0.690 | 0.801 0.772 0.690 0.515 | 1.144 1.000 1.000 0.584
+  species PICO                43    42 |            0.929 0.907 0.918 |                0.786 0.767 0.776 | 0.918 0.918 0.776 0.565 | 0.918 1.046 1.023 0.637
+  species PIMO               170   179 |            0.804 0.871 0.836 |                0.615 0.647 0.630 | 0.808 0.768 0.630 0.430 | 0.776 1.000 1.000 0.505
+  per core (9): core / species / kind / gt / pred / any-overlap F1 / one-to-one F1 / area ratio
+    PIMOpilot_p02_t09          PIMO  roi     65    63  0.836  0.422  0.542
+    PILApilot_p01_t13          PILA  roi     25    26  0.980  0.549  0.880
+    PLS0203A                   PILA  roi     32    35  0.910  0.657  1.247
+    PLS0106A                   PILA  csv    202   221  0.714  0.695  1.165
+    PLN0507A                   PILA  roi     91    81  0.954  0.709  1.231
+    PMN0607A                   PIMO  csv     42    60  0.745  0.725  1.437
+    PIMOpilot_p02_t12          PIMO  roi     63    56  0.917  0.773  1.004
+    PIMOpilot_p02_PICO16       PICO  roi     43    42  0.918  0.776  0.918
+    PLN0509A                   PILA  roi     23    18  0.829  0.780  1.097

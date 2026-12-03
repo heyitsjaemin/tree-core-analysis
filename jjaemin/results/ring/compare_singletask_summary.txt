@@ -1,0 +1,15 @@
+random_segformer_s1      best epoch  7 | duct P 0.796 R 0.809 F1 0.802 dice 0.682 | ring F1 (train metric) 0.941 | ring skeleton F1 @1px 0.901 (P 0.91 R 0.89) ring skeleton F1 @3px 0.931 (P 0.94 R 0.92)
+random_segformer_ringonly_s0 best epoch  5 | duct P 0.144 R 0.724 F1 0.240 dice 0.022 | ring F1 (train metric) 0.945 | ring skeleton F1 @1px 0.913 (P 0.92 R 0.90) ring skeleton F1 @3px 0.937 (P 0.95 R 0.93)
+random_segformer_ductonly_s0 best epoch  3 | duct P 0.787 R 0.805 F1 0.796 dice 0.694 | ring F1 (train metric) 0.132 | ring skeleton F1 @1px 0.047 (P 0.03 R 0.17) ring skeleton F1 @3px 0.098 (P 0.06 R 0.35)
+
+per core (val tiles):
+  core                       species kind gt ducts  random_segformer_s duct F1 / ring F1  random_segformer_r duct F1 / ring F1  random_segformer_d duct F1 / ring F1
+  PILApilot_p01_t13          PILA    roi        26                         0.945 / 0.891                         0.117 / 0.893                         0.929 / 0.098
+  PIMOpilot_p02_PICO16       PICO    roi        66                         0.928 / 0.929                         0.254 / 0.949                         0.919 / 0.234
+  PIMOpilot_p02_t09          PIMO    roi       121                         0.824 / 0.867                         0.119 / 0.869                         0.796 / 0.072
+  PIMOpilot_p02_t12          PIMO    roi        99                         0.914 / 0.975                         0.249 / 0.975                         0.896 / 0.085
+  PLN0507A                   PILA    roi       160                         0.971 / 0.976                         0.365 / 0.975                         0.954 / 0.116
+  PLN0509A                   PILA    roi        42                         0.924 / 0.951                         0.381 / 0.955                         0.868 / 0.325
+  PLS0106A                   PILA    csv       390                         0.654 / 0.968                         0.309 / 0.970                         0.676 / 0.130
+  PLS0203A                   PILA    roi        48                         0.948 / 0.981                         0.293 / 0.983                         0.959 / 0.224
+  PMN0607A                   PIMO    csv        54                         0.784 /   n/a                         0.257 /   n/a                         0.730 /   n/a

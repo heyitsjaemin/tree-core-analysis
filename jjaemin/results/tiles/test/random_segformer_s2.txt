@@ -1,0 +1,20 @@
+random_segformer_s2 (best epoch 11) on test: 10 cores, 714 tiles, prob > 0.5, min 10 px, device cpu
+  group                       gt  pred | any-overlap  P     R     F1 | one-to-one@0.5  P     R     F1 | F1@0.1 F1@0.3 F1@0.5 F1@0.7 | area  pairA  pairD  pxIoU
+  CHECK vs ValAccumulator: P 0.7833 R 0.8850 F1 0.8310 pred 1126 gt 1026 -> OK, identical
+  all                       1026  1126 |            0.783 0.885 0.831 |                0.688 0.755 0.720 | 0.813 0.794 0.720 0.538 | 1.079 1.000 1.000 0.586
+  roi-annotated cores        537   473 |            0.953 0.888 0.920 |                0.729 0.642 0.683 | 0.879 0.838 0.683 0.313 | 1.025 1.138 1.067 0.560
+  species PIBA                64    51 |            0.980 0.891 0.933 |                0.353 0.281 0.313 | 0.852 0.765 0.313 0.070 | 1.611 1.522 1.234 0.446
+  species PILA               720   846 |            0.720 0.865 0.786 |                0.674 0.792 0.728 | 0.770 0.759 0.728 0.642 | 1.011 1.000 1.000 0.597
+  species PIMO               183   176 |            0.966 0.956 0.961 |                0.818 0.787 0.802 | 0.947 0.914 0.802 0.273 | 1.189 1.207 1.099 0.586
+  species PICO                59    53 |            1.000 0.898 0.946 |                0.811 0.729 0.768 | 0.946 0.929 0.768 0.411 | 1.036 1.137 1.066 0.629
+  per core (10): core / species / kind / gt / pred / any-overlap F1 / one-to-one F1 / area ratio
+    PILApilot_p01_t11          PILA  roi     30    18  0.458  0.292  0.427
+    PBN0912A                   PIBA  roi     64    51  0.933  0.313  1.611
+    PLS0204A                   PILA  roi    106    85  0.914  0.639  0.890
+    PLS0113A                   PILA  csv    489   653  0.755  0.753  1.284
+    PIMOpilot_p02_t13          PIMO  roi     63    61  0.984  0.758  1.125
+    PLN0411A                   PILA  roi     42    39  0.951  0.765  0.897
+    SphinxCamp1_t4_PICO_dead   PICO  roi     59    53  0.946  0.768  1.036
+    PLN0201A                   PILA  roi     53    51  0.933  0.788  1.259
+    PMN0601A                   PIMO  roi     76    74  0.960  0.813  1.231
+    PMN0911A                   PIMO  roi     44    41  0.930  0.847  1.251

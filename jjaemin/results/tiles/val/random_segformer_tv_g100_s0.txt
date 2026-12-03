@@ -1,0 +1,18 @@
+random_segformer_tv_g100_s0 (best epoch 9) on val: 9 cores, 517 tiles, prob > 0.5, min 10 px, device cpu
+  group                       gt  pred | any-overlap  P     R     F1 | one-to-one@0.5  P     R     F1 | F1@0.1 F1@0.3 F1@0.5 F1@0.7 | area  pairA  pairD  pxIoU
+  CHECK vs ValAccumulator: P 0.7962 R 0.8091 F1 0.8026 pred 996 gt 1006 -> OK, identical
+  all                       1006   996 |            0.796 0.809 0.803 |                0.650 0.643 0.646 | 0.783 0.747 0.646 0.463 | 1.041 1.000 1.000 0.536
+  roi-annotated cores        562   499 |            0.956 0.886 0.920 |                0.673 0.598 0.633 | 0.882 0.816 0.633 0.309 | 1.005 1.114 1.055 0.532
+  species PILA               666   679 |            0.760 0.797 0.778 |                0.629 0.641 0.635 | 0.764 0.732 0.635 0.485 | 1.299 1.000 1.000 0.552
+  species PICO                66    61 |            0.967 0.894 0.929 |                0.852 0.788 0.819 | 0.913 0.898 0.819 0.567 | 0.963 1.063 1.031 0.630
+  species PIMO               274   256 |            0.852 0.818 0.834 |                0.656 0.613 0.634 | 0.800 0.751 0.634 0.381 | 0.766 1.000 1.000 0.496
+  per core (9): core / species / kind / gt / pred / any-overlap F1 / one-to-one F1 / area ratio
+    PIMOpilot_p02_t09          PIMO  roi    121    96  0.815  0.470  0.547
+    PLS0203A                   PILA  roi     48    49  0.968  0.577  1.479
+    PLN0509A                   PILA  roi     42    36  0.899  0.590  1.505
+    PILApilot_p01_t13          PILA  roi     26    28  0.963  0.593  0.968
+    PLN0507A                   PILA  roi    160   145  0.968  0.636  1.357
+    PLS0106A                   PILA  csv    390   421  0.661  0.649  1.221
+    PMN0607A                   PIMO  csv     54    76  0.738  0.738  1.427
+    PIMOpilot_p02_t12          PIMO  roi     99    84  0.925  0.754  1.042
+    PIMOpilot_p02_PICO16       PICO  roi     66    61  0.929  0.819  0.963
