@@ -1,0 +1,5 @@
+base: base.yaml
+name: random_segformer_ld2
+sampler: {kind: random}
+model: {decoder: segformer}
+loss: {lambda_duct: 2.0}
