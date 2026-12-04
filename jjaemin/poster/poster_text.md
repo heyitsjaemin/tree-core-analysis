@@ -88,18 +88,42 @@ Proposed protocol: Detection F1 on all cores with the ring kept for connectivity
 
 With the fix, Detection F1 is no longer flat across the Tversky weights: it rises slightly with α (0.88 at 0.3/0.7, 0.92 at 0.9/0.1) while the area ratio goes from 0.56 to 1.23. The ring pieces had hidden this, because larger outlines produced more of them.
 
-## Optional lines for the Challenge and Future work panel
+## Per-core size correction: first test (4 Dec)
+
+Question: can a few outlined ducts from a core remove that core's size error? Each of the 16 held-out cores with outlines (7 validation, 9 test) is cut into two halves. A correction is chosen on one half so that predicted duct area matches the annotation there, and it is applied to the other half. The correction is either the probability threshold or an outline offset in pixels. Script and results: `jobs/size_calibration.py`, `results/size_calibration/`.
+
+| Cores | Seed | Correction chosen from | Typical size error per core | Area ratio per core, min to max | Instance F1 | Detection F1 |
+| --- | --- | --- | --- | --- | --- | --- |
+| val | 1 | none (fixed threshold 0.5) | 26 % | 0.61 to 1.46 | 0.622 | 0.924 |
+| val | 1 | threshold, 10 ducts | 14 % | 0.70 to 1.28 | 0.643 | 0.929 |
+| val | 1 | outline offset, 5 ducts | 6 % | 0.96 to 1.24 | 0.607 | 0.922 |
+| val | 1 | outline offset, 10 ducts | 6 % | 0.88 to 1.07 | 0.634 | 0.922 |
+| val | 2 | none (fixed threshold 0.5) | 26 % | 0.55 to 1.45 | 0.644 | 0.922 |
+| val | 2 | threshold, 10 ducts | 16 % | 0.63 to 1.20 | 0.676 | 0.919 |
+| val | 2 | outline offset, 5 ducts | 6 % | 0.94 to 1.15 | 0.673 | 0.924 |
+| val | 2 | outline offset, 10 ducts | 4 % | 0.94 to 1.07 | 0.680 | 0.926 |
+| test | 1 | none (fixed threshold 0.5) | 22 % | 0.59 to 1.47 | 0.676 | 0.916 |
+| test | 1 | threshold, 10 ducts | 12 % | 0.73 to 1.25 | 0.683 | 0.914 |
+| test | 1 | outline offset, 5 ducts | 9 % | 0.96 to 1.38 | 0.653 | 0.918 |
+| test | 1 | outline offset, 10 ducts | 5 % | 1.00 to 1.13 | 0.679 | 0.916 |
+| test | 2 | none (fixed threshold 0.5) | 34 % | 0.32 to 1.55 | 0.695 | 0.916 |
+| test | 2 | threshold, 10 ducts | 19 % | 0.43 to 1.34 | 0.725 | 0.922 |
+| test | 2 | outline offset, 5 ducts | 12 % | 0.66 to 1.19 | 0.686 | 0.919 |
+| test | 2 | outline offset, 10 ducts | 9 % | 0.67 to 1.12 | 0.690 | 0.920 |
+
+Reading: the outline offset removes most of the per-core size error with 10 outlined ducts, and detection does not change. Instance F1 changes by between -0.02 and +0.04, which is inside seed noise. The threshold has little reach, because the model's outlines are sharp: moving it all the way from 0.1 to 0.95 changes duct area by about a quarter, while one pixel of outline offset changes it by about a third. Inside a core, predicted and annotated duct area agree only loosely (correlation about 0.4), so a single correction per core cannot fix every duct. Whether that scatter is model error or annotation noise cannot be told from one annotation per duct.
+
+## Duct-side lines for the Challenge and Future work panel
 
 Challenges:
 
-- Ducts are about 14 px wide, so Instance F1 is decided by 2-3 px of outline.
-- Predicted size is right on average (1.0x) but ranges from 0.6x to 1.5x per core.
-- 10 of 66 cores have duct positions from measurement tables, not outlines: they can score detection, not size.
-- 9 validation cores and 1-3 seeds per setting: differences under about 0.03 F1 are noise.
+- Ducts are about 14 pixels wide. An outline 3 pixels too far out doubles the area.
+- Size is off per core: cores with small ducts come out 1.2× too large, cores with large ducts 0.75× too small.
+- 10 of 66 cores have no duct outlines, only each duct's centre and area.
 
 Future work:
 
-- Size-aware training or per-core calibration of the duct threshold.
-- Higher input resolution (2x) for sharper duct outlines.
-- More seeds and cores for the rare species (foxtail pine: 2 cores).
+- Pick loss weights and the best epoch by duct size, not only detection.
+- Correct duct size per core: in a first test, 10 outlined ducts cut the per-core size error from about 25 % to about 6 %.
+- Have two annotators outline the same ducts, to see how much of the size error is annotation.
 

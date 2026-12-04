@@ -11,15 +11,14 @@ DISCUSSION = [
      "Decoder and sampler stay within seed noise, so we keep the 6\u00d7 smaller all-MLP decoder."),
 ]
 
-# Optional lines the team can use in "Challenge and Future work" (not placed by default).
+# Duct-side lines for "Challenge and Future work" (Amritha adds the ring side).
 CHALLENGES = [
-    "Ducts are about 14 px wide, so Instance F1 is decided by 2-3 px of outline.",
-    "Predicted size is right on average (1.0x) but ranges from 0.6x to 1.5x per core.",
-    "10 of 66 cores have duct positions from measurement tables, not outlines: they can score detection, not size.",
-    "9 validation cores and 1-3 seeds per setting: differences under about 0.03 F1 are noise.",
+    "Ducts are about 14 pixels wide. An outline 3 pixels too far out doubles the area.",
+    "Size is off per core: cores with small ducts come out 1.2\u00d7 too large, cores with large ducts 0.75\u00d7 too small.",
+    "10 of 66 cores have no duct outlines, only each duct's centre and area.",
 ]
 FUTURE = [
-    "Size-aware training or per-core calibration of the duct threshold.",
-    "Higher input resolution (2x) for sharper duct outlines.",
-    "More seeds and cores for the rare species (foxtail pine: 2 cores).",
+    "Pick loss weights and the best epoch by duct size, not only detection.",
+    "Correct duct size per core: in a first test, 10 outlined ducts cut the per-core size error from about 25 % to about 6 %.",
+    "Have two annotators outline the same ducts, to see how much of the size error is annotation.",
 ]

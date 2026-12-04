@@ -33,6 +33,24 @@ What I read from this:
 
 Test-split numbers for every run are in `poster/poster_text.md`.
 
+## Per-core size correction: first test (4 Dec)
+
+With one model, predicted duct area is 1.0× the annotation overall but 0.6× to 1.5× per core, the same way in both seeds. The test asks whether a few outlined ducts from a core can remove that. Each of the 16 held-out cores with outlines is cut into two halves, a correction is chosen on one half and scored on the other. Two values in a cell are seeds 1 and 2.
+
+| | No correction | Outline offset chosen from 10 outlined ducts |
+| --- | --- | --- |
+| Typical size error per core, validation | 26 %, 26 % | 6 %, 4 % |
+| Typical size error per core, test | 22 %, 34 % | 5 %, 9 % |
+| Instance F1, validation | 0.622, 0.644 | 0.634, 0.680 |
+| Instance F1, test | 0.676, 0.695 | 0.679, 0.690 |
+
+- Size per core is fixable with about 10 outlined ducts. Detection F1 does not change.
+- Instance F1 hardly moves, because predicted and annotated duct size agree only loosely inside a core (correlation about 0.4).
+- That scatter can be model error or annotation noise. One annotation per duct cannot tell them apart.
+- The probability threshold has little reach. The correction that works moves the outline by a number of pixels.
+
+Full table: `poster/poster_text.md`. Script: `jobs/size_calibration.py`. Numbers: `results/size_calibration/`. The per-core probability maps and label crops the script saves are not in this folder.
+
 ## What is where
 
 - `poster/`: the content for the Discussion and Ablation Study panels. `preview_panels.png` shows both panels filled in. `ablation_dotplot.png` and `size_dial.png` are the two images to insert, `poster_text.md` has the three Discussion bullets and all tables. The `_corrected` files are the same panels under the scoring fix. `scoring_issue_csv_cores.png` shows the problem on PLS0106A. The `.py` files regenerate everything from the result files.
@@ -42,6 +60,7 @@ Test-split numbers for every run are in `poster/poster_text.md`.
 - `results/ring/`: ring skeleton F1 from `compare_runs.py` for all runs.
 - `results/training/<run>/`: `metrics.csv` and `config.yaml` of each of my 16 runs.
 - `results/label_stats.csv`: annotated duct sizes per core. `results/rimcheck_random_segformer_s1.json`: false positives that are ring pieces, per core.
+- `results/size_calibration/`: the per-core size correction test.
 - `jobs/`: the Slurm scripts and helpers behind these numbers.
 
 ## How the numbers were produced

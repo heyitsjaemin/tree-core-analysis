@@ -101,6 +101,7 @@ def main():
     ap.add_argument("--protocol", default="poster", choices=["poster", "corrected"])
     ap.add_argument("--surface", default="#e5ebf3")
     ap.add_argument("--opaque", action="store_true", help="paint the panel colour instead of leaving it transparent")
+    ap.add_argument("--no-headline", action="store_true", help="leave out the headline sentence (the poster states it as text)")
     a = ap.parse_args()
     data = load(a.protocol)
     n_ours = max(len(values(data, "ours", k)) for k in KEYS[:3])
@@ -140,7 +141,7 @@ def main():
     pw = (right - left - 3 * gap) / 4
     two_notes = a.protocol == "corrected"
     ax_y0 = 0.158 if two_notes else 0.118
-    ax_h = 0.785 - ax_y0
+    ax_h = (0.845 if a.no_headline else 0.785) - ax_y0
     for i, (key, xlim, ticks, nd) in enumerate(panels):
         title, sub = TITLES[key]
         ax = fig.add_axes([left + i * (pw + gap), ax_y0, pw, ax_h])
@@ -188,7 +189,8 @@ def main():
         print(f"{key}: ours mean {mean:.4f}, pooled seed SD {sd:.4f} ({dof} dof), band +-{half:.4f} "
               f"-> [{mean - half:.3f}, {mean + half:.3f}]; range over all models {min(allv[key]):.3f}-{max(allv[key]):.3f}")
 
-    fig.text(0.012, 0.978, HEADLINE, ha="left", va="top", fontsize=25.5, fontweight="bold", color=INK)
+    if not a.no_headline:
+        fig.text(0.012, 0.978, HEADLINE, ha="left", va="top", fontsize=25.5, fontweight="bold", color=INK)
     last = "One dot = one trained model. White band = seed noise around Ours (95 %)."
     if two_notes:
         fig.text(0.012, 0.064, "Validation, 9 whole cores: detection on all 586 ducts; Instance F1 and area on the 342 outlined ducts.",
@@ -197,7 +199,7 @@ def main():
     else:
         fig.text(0.012, 0.022, "Validation: 9 whole cores, 586 ducts. " + last, ha="left", va="bottom", fontsize=15, color=INK2)
     tag = "" if a.protocol == "poster" else "_corrected"
-    out = HERE / f"ablation_dotplot{tag}{'_opaque' if a.opaque else ''}.png"
+    out = HERE / f"ablation_dotplot{tag}{'_noheadline' if a.no_headline else ''}{'_opaque' if a.opaque else ''}.png"
     fig.savefig(out, dpi=300, transparent=not a.opaque, facecolor=fig.get_facecolor() if a.opaque else "none")
     print("wrote", out)
 

@@ -1,0 +1,162 @@
+{
+ "PILApilot_p01_t13": {
+  "species": "PILA",
+  "split": "val",
+  "bbox": [
+   0,
+   1020,
+   114,
+   3012
+  ]
+ },
+ "PIMOpilot_p02_PICO16": {
+  "species": "PICO",
+  "split": "val",
+  "bbox": [
+   0,
+   874,
+   279,
+   2709
+  ]
+ },
+ "PIMOpilot_p02_t09": {
+  "species": "PIMO",
+  "split": "val",
+  "bbox": [
+   0,
+   720,
+   820,
+   8602
+  ]
+ },
+ "PIMOpilot_p02_t12": {
+  "species": "PIMO",
+  "split": "val",
+  "bbox": [
+   0,
+   785,
+   601,
+   4542
+  ]
+ },
+ "PLN0507A": {
+  "species": "PILA",
+  "split": "val",
+  "bbox": [
+   0,
+   737,
+   482,
+   4829
+  ]
+ },
+ "PLN0509A": {
+  "species": "PILA",
+  "split": "val",
+  "bbox": [
+   0,
+   708,
+   456,
+   1173
+  ]
+ },
+ "PLS0203A": {
+  "species": "PILA",
+  "split": "val",
+  "bbox": [
+   0,
+   799,
+   482,
+   2155
+  ]
+ },
+ "PBN0912A": {
+  "species": "PIBA",
+  "split": "test",
+  "bbox": [
+   0,
+   773,
+   238,
+   2479
+  ]
+ },
+ "PILApilot_p01_t11": {
+  "species": "PILA",
+  "split": "test",
+  "bbox": [
+   0,
+   1011,
+   435,
+   4283
+  ]
+ },
+ "PIMOpilot_p02_t13": {
+  "species": "PIMO",
+  "split": "test",
+  "bbox": [
+   0,
+   785,
+   522,
+   3818
+  ]
+ },
+ "PLN0201A": {
+  "species": "PILA",
+  "split": "test",
+  "bbox": [
+   0,
+   867,
+   120,
+   2111
+  ]
+ },
+ "PLN0411A": {
+  "species": "PILA",
+  "split": "test",
+  "bbox": [
+   0,
+   972,
+   705,
+   3091
+  ]
+ },
+ "PLS0204A": {
+  "species": "PILA",
+  "split": "test",
+  "bbox": [
+   0,
+   898,
+   194,
+   7284
+  ]
+ },
+ "PMN0601A": {
+  "species": "PIMO",
+  "split": "test",
+  "bbox": [
+   0,
+   773,
+   548,
+   2899
+  ]
+ },
+ "PMN0911A": {
+  "species": "PIMO",
+  "split": "test",
+  "bbox": [
+   0,
+   930,
+   471,
+   3367
+  ]
+ },
+ "SphinxCamp1_t4_PICO_dead": {
+  "species": "PICO",
+  "split": "test",
+  "bbox": [
+   0,
+   906,
+   19,
+   1280
+  ]
+ }
+}

@@ -103,8 +103,32 @@ def main():
         L += ["", "With the fix, Detection F1 is no longer flat across the Tversky weights: it rises slightly with α "
               "(0.88 at 0.3/0.7, 0.92 at 0.9/0.1) while the area ratio goes from 0.56 to 1.23. The ring pieces had hidden "
               "this, because larger outlines produced more of them.", ""]
+    sc = Path.home() / "tree-core-analysis/logs/size_calibration/gpu/size_calibration_summary.csv"
+    if sc.exists():
+        import math
+        rows_sc = [r for r in csv.DictReader(open(sc)) if r["cores"] in ("val", "test")]
+        L += ["## Per-core size correction: first test (4 Dec)", "",
+              "Question: can a few outlined ducts from a core remove that core's size error? Each of the 16 held-out cores with "
+              "outlines (7 validation, 9 test) is cut into two halves. A correction is chosen on one half so that predicted duct "
+              "area matches the annotation there, and it is applied to the other half. The correction is either the probability "
+              "threshold or an outline offset in pixels. Script and results: `jobs/size_calibration.py`, `results/size_calibration/`.", "",
+              "| Cores | Seed | Correction chosen from | Typical size error per core | Area ratio per core, min to max | Instance F1 | Detection F1 |",
+              "| --- | --- | --- | --- | --- | --- | --- |"]
+        names = {"fixed 0.5": "none (fixed threshold 0.5)", "offset: 5 ducts": "outline offset, 5 ducts",
+                 "offset: 10 ducts": "outline offset, 10 ducts", "threshold: 10 ducts": "threshold, 10 ducts"}
+        for part in ("val", "test"):
+            for r in rows_sc:
+                if r["cores"] == part and r["mode"] in names:
+                    L.append(f"| {part} | {r['run'][-1]} | {names[r['mode']]} | {100 * (math.exp(float(r['core_area_mean_abs_log'])) - 1):.0f} % | "
+                             f"{float(r['core_area_min']):.2f} to {float(r['core_area_max']):.2f} | {float(r['inst_F1']):.3f} | {float(r['det_F1']):.3f} |")
+        L += ["", "Reading: the outline offset removes most of the per-core size error with 10 outlined ducts, and detection does not "
+              "change. Instance F1 changes by between -0.02 and +0.04, which is inside seed noise. The threshold has little reach, because the "
+              "model's outlines are sharp: moving it all the way from 0.1 to 0.95 changes duct area by about a quarter, while one pixel of "
+              "outline offset changes it by about a third. Inside a core, predicted and "
+              "annotated duct area agree only loosely (correlation about 0.4), so a single correction per core cannot fix every duct. "
+              "Whether that scatter is model error or annotation noise cannot be told from one annotation per duct.", ""]
     from poster_content import CHALLENGES, FUTURE
-    L += ["## Optional lines for the Challenge and Future work panel", "", "Challenges:", ""] + [f"- {c}" for c in CHALLENGES]
+    L += ["## Duct-side lines for the Challenge and Future work panel", "", "Challenges:", ""] + [f"- {c}" for c in CHALLENGES]
     L += ["", "Future work:", ""] + [f"- {c}" for c in FUTURE] + [""]
     (HERE / "poster_text.md").write_text("\n".join(L) + "\n")
     print("wrote", HERE / "poster_text.md", f"(Detection F1 range {lo}-{hi}, {len(rows)} runs)")
